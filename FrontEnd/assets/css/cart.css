@@ -1,0 +1,150 @@
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  margin: 20px;
+  background-color: #fff;
+}
+
+.cart-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  font-size: 14px;
+  margin-bottom: 30px;
+  color: #777;
+}
+.breadcrumbs span {
+  color: #f3a616;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Table Style */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+}
+
+th {
+  background-color: #fff;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  border-right: 1px solid #eee;
+  font-size: 15px;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+td {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  border-right: 1px solid #eee;
+  vertical-align: middle;
+}
+
+td:last-child {
+  border-right: none;
+}
+
+.product-info {
+  text-align: left;
+  font-size: 14px;
+}
+
+.product-img img {
+  width: 80px;
+  height: auto;
+}
+
+.price,
+.total-row-price {
+  font-weight: bold;
+}
+
+/* Quantity Controls */
+.quantity-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.quantity-control button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+}
+
+.quantity-control input {
+  width: 40px;
+  height: 30px;
+  text-align: center;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  border-left: none;
+  border-right: none;
+  outline: none;
+}
+
+/* Action Buttons */
+.remove-btn {
+  color: #00796b;
+  cursor: pointer;
+  font-size: 18px;
+  border: none;
+  background: none;
+}
+
+.cart-summary {
+  text-align: right;
+  padding: 20px;
+  font-size: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.cart-summary strong {
+  font-size: 20px;
+  margin-left: 10px;
+}
+
+.cart-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.btn-continue {
+  background-color: #333;
+  color: #fff;
+}
+
+.btn-checkout {
+  background-color: #f3a616;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}

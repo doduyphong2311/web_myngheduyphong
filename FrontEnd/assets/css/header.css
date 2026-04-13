@@ -1,0 +1,333 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #f9f9f9;
+  color: #111;
+}
+
+a {
+  text-decoration: none;
+  color: inherit; /* Thừa hưởng màu từ cha */
+  transition: 0.3s;
+}
+
+li {
+  list-style: none;
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 72px;
+  padding: 0 50px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  transition: 0.3s ease;
+}
+
+.header.sticky {
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo img {
+  height: 55px;
+  display: block;
+}
+
+/* MENU CHÍNH */
+.menu > ul {
+  /* Sử dụng ">" để chỉ tác động vào ul cấp 1 */
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.menu > ul > li {
+  position: relative; /* Làm gốc tọa độ cho menu con */
+  padding: 25px 0; /* Tạo vùng đệm để không bị mất hover khi di chuột xuống */
+}
+
+.menu a {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.menu > ul > li > a:hover {
+  color: #c5832b;
+}
+
+/* MENU CON (SUB-MENU) */
+.sub-menu {
+  position: absolute;
+  top: 100%; /* Hiện ngay sát dưới vùng đệm của li cha */
+  left: 0;
+  background: #fff;
+  min-width: 220px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 10px 0;
+
+  /* ẨN MENU */
+  display: none;
+  flex-direction: column; /* ÉP CÁC LI TRONG NÀY PHẢI NẰM DỌC */
+  z-index: 1100;
+}
+
+/* HIỆN MENU KHI HOVER */
+.has-sub:hover .sub-menu {
+  display: flex; /* Hiện theo chiều dọc nhờ flex-direction: column ở trên */
+}
+
+/* CÁC MỤC TRONG MENU CON */
+.sub-menu li {
+  width: 100%;
+}
+
+.sub-menu li a {
+  padding: 12px 20px;
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.sub-menu li:hover {
+  background: #f5f5f5;
+}
+
+.sub-menu li:hover a {
+  color: #c5832b;
+  padding-left: 25px; /* Hiệu ứng đẩy nhẹ khi hover */
+}
+
+/* TEXT KHI ĐANG TẢI */
+.loading-text {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: #888;
+  font-style: italic;
+}
+
+/* OTHERS (Search, Icons) */
+.others {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  border: none;
+  border-bottom: 1px solid #333;
+  padding: 5px 30px 5px 5px;
+  outline: none;
+  background: transparent;
+  width: 150px;
+  transition: 0.3s;
+}
+
+.search-box input:focus {
+  width: 200px;
+  border-bottom-color: #c5832b;
+}
+
+.search-box i {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-height: 300px;
+  overflow-y: auto;
+  display: none;
+  z-index: 1001;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+}
+
+.search-item:hover {
+  background: #f5f5f5;
+}
+
+.search-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.search-item .info {
+  flex: 1;
+}
+
+.search-item .name {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.search-item .price {
+  font-size: 12px;
+  color: #c5832b;
+}
+
+.no-results {
+  padding: 10px;
+  text-align: center;
+  color: #666;
+}
+
+.others a {
+  font-size: 18px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cart-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 18px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #c5832b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.others a:hover {
+  color: #c5832b;
+}
+
+/* ACCOUNT MENU */
+.account-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 20px;
+}
+
+.account-trigger {
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.account-trigger:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  color: #667eea;
+}
+
+.account-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 250px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1001;
+  margin-top: 8px;
+}
+
+.account-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.account-info {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+.account-name {
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.account-email {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.account-actions {
+  padding: 12px 16px;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e74c3c !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  color: #c0392b !important;
+  transform: translateX(2px);
+}
+
+.logout-btn i {
+  font-size: 14px;
+}

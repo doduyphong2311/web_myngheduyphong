@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/css/home.css" />
+    <title>Mỹ Nghệ Duy Phong</title>
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="home">
+      <!-- ===== Banner ===== -->
+
+      <section class="banner-img-big">
+        <img
+          src="../assets/img/banner-sale.png"
+          alt="Wooden Sale - Giảm giá 30%"
+          loading="lazy"
+        />
+      </section>
+
+      <!-- ===== Tượng Giảm giá mạnh ===== -->
+      <section class="productSale">
+        <h2 id="productSaleTitle"></h2>
+
+        <div class="productSale-grid" id="productSaleGrid">
+          <!-- danh sách tượng giảm giá mạnh sẽ được hiển thị ở đây -->
+        </div>
+      </section>
+
+      <section class="banner">
+        <div class="banner-text">
+          <h1>
+            Mỹ Nghệ Duy Phong <br />
+            <span>chuyên tượng gỗ phong thủy</span>
+          </h1>
+          <a href="./contact.html"><button>Liên Hệ</button></a>
+        </div>
+
+        <div class="banner-img">
+          <img src="../assets/img/bannermynghe.png" alt="" />
+        </div>
+      </section>
+
+      <!-- ===== Tượng bán chạy ===== -->
+      <section class="product">
+        <h2 id="productBestSellerTitle"></h2>
+
+        <div class="product-wrapper">
+          <button class="scroll-btn left" onclick="scrollLeftBtn()">‹</button>
+
+          <div class="product-list" id="productBestSeller">
+            <!-- danh sách tượng bán chạy sẽ được hiển thị ở đây -->
+          </div>
+
+          <button class="scroll-btn right" onclick="scrollRightBtn()">›</button>
+        </div>
+      </section>
+
+      <section class="banner-img-making">
+        <img src="../assets/img/banner-making.png" alt="" loading="lazy" />
+      </section>
+
+      <!-- ===== Danh sách sản phẩm ===== -->
+      <section class="product-section">
+        <h2 class="section-title">DANH SÁCH SẢN PHẨM</h2>
+
+        <div class="product-list-section" id="productList">
+          <!-- JS sẽ render ở đây -->
+        </div>
+      </section>
+
+      <!-- ===== Về chúng tôi ===== -->
+      <section class="about" id="introduce">
+        <div class="about-text">
+          <h2>Về chúng tôi</h2>
+          <p>
+            Mỹ Nghệ Duy Phong là trang chuyên cung cấp các sản phẩm thủ công mỹ
+            nghệ tinh xảo, được chế tác từ gỗ tự nhiên với độ bền và tính thẩm
+            mỹ cao. Với sự tỉ mỉ trong từng chi tiết, các sản phẩm không chỉ
+            mang giá trị nghệ thuật mà còn thể hiện nét đẹp văn hóa truyền thống
+            Việt Nam. Mỹ Nghệ Duy Phong cam kết mang đến cho khách hàng những
+            sản phẩm chất lượng, phù hợp để trang trí không gian sống hoặc làm
+            quà tặng ý nghĩa.
+          </p>
+        </div>
+
+        <div class="about-img">
+          <img src="../assets/img/avt2.jpg" alt="" />
+        </div>
+      </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/home.js"></script>
+  </body>
+</html>

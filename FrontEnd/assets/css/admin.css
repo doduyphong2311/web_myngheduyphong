@@ -1,0 +1,70 @@
+#productList {
+  background-color: #79ace0;
+  padding: 20px;
+  width: 1250px;
+  height: 700px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+#productImages {
+  display: flex;
+  gap: 10px;
+}
+
+#mainPreview {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+#subPreview {
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 600px;
+}
+/* ADMIN HEADER */
+.admin-header {
+  border: 1px solid #dee2e6;
+  margin-bottom: 2rem !important;
+}
+
+.admin-info h4 {
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.user-info {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+#logoutBtn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+#logoutBtn:hover {
+  background-color: #dc3545;
+  border-color: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+}
+  font-weight: 600;
+  height: 40px;
+  overflow: hidden;
+}
+
+/* GIÁ */
+.product-price {
+  color: red;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.product-card.active {
+  border: 2px solid red;
+}

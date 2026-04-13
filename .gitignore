@@ -1,0 +1,40 @@
+# Node.js dependencies
+node_modules/
+
+env files
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Uploads and generated files
+uploads/
+BackEnd/uploads/
+
+# Build output
+dist/
+build/
+
+# Optional npm cache
+.npm/
+
+# Temporary files
+*.tmp
+*.temp
+
+# IDE and editor folders
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/css/productDetails.css" />
+    <title>Product Details</title>
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <div class="home">
+      <section class="product">
+        <div class="container">
+          <!-- breadcrumb -->
+          <div class="breadcrumb" id="breadcrumb">
+            <!-- render breadcrumb ở đây -->
+          </div>
+
+          <div class="product-detail">
+            <!-- LEFT -->
+            <div class="gallery">
+              <div class="gallery-main" id="thumbMain">
+                <!-- render ảnh chính ở đây -->
+              </div>
+
+              <div class="gallery-thumb" id="thumbList">
+                <!-- render ảnh phụ ở đây -->
+              </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="info">
+              <h1 class="title" id="productName">Sản Phẩm</h1>
+
+              <p class="price" id="productPrice">0đ</p>
+
+              <div class="size">
+                <p>Size</p>
+                <div class="size-list" id="sizeList">
+                  <!-- size render -->
+                </div>
+              </div>
+
+              <div class="qty">
+                <p>Số lượng</p>
+                <input type="number" id="quantity" value="1" min="1" />
+              </div>
+
+              <div class="actions">
+                <button class="buy">Đặt hàng</button>
+                <button class="cart">Thêm giỏ hàng</button>
+              </div>
+
+              <div class="extra">
+                <span>📞 Hotline</span>
+                <span>💬 Chat</span>
+                <span>✉️ Mail</span>
+              </div>
+
+              <div class="desc">
+                <h3>Chi tiết</h3>
+                <p id="productDesc">Đang cập nhật...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- related -->
+      <section class="related" >
+        <h2>Sản phẩm liên quan</h2>
+        <div class="related-list" id="relatedProducts">
+          <!-- render sản phẩm liên quan ở đây -->
+        </div>
+      </section>
+    </div>
+
+    <div id="footer"></div>
+
+    <div id="cartModalOverlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Đã thêm vào giỏ hàng</h3>
+          <span class="modal-close" id="closeCartModal">×</span>
+        </div>
+        <p class="modal-text">Sản phẩm đã được thêm vào giỏ hàng. Bạn có thể tiếp tục mua sắm hoặc chuyển đến giỏ hàng để thanh toán.</p>
+        <div class="modal-actions">
+          <button id="continueShoppingBtn" class="modal-btn modal-btn-secondary">Tiếp tục mua sắm</button>
+          <button id="goToCartBtn" class="modal-btn modal-btn-primary">Thanh toán</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/productDetails.js"></script>
+  </body>
+</html>

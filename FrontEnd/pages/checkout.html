@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/css/checkout.css" />
+    <title>Thanh toán</title>
+  </head>
+  <body>
+    <script>
+      // Check login before loading checkout
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+      }
+    </script>
+    <div id="header"></div>
+
+    <main class="checkout-page">
+      <div class="container">
+        <div class="checkout-header">
+          <h1>Thanh toán</h1>
+          <p>
+            Hoàn tất đơn hàng của bạn bằng cách điền thông tin giao nhận và
+            phương thức thanh toán.
+          </p>
+        </div>
+
+        <div class="checkout-grid">
+          <section class="checkout-form">
+            <div class="card">
+              <h2>Thông tin giao nhận</h2>
+
+              <div class="field-group">
+                <label for="customerName">Họ tên</label>
+                <input
+                  id="customerName"
+                  type="text"
+                  placeholder="Nhập họ tên"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="customerEmail">Email</label>
+                <input
+                  id="customerEmail"
+                  type="email"
+                  placeholder="Nhập email"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="customerPhone">Số điện thoại</label>
+                <input
+                  id="customerPhone"
+                  type="tel"
+                  placeholder="Nhập số điện thoại"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="customerAddress">Địa chỉ giao hàng</label>
+                <textarea
+                  id="customerAddress"
+                  rows="4"
+                  placeholder="Nhập địa chỉ nhận hàng"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Phương thức thanh toán</h2>
+              <div class="payment-methods">
+                <label
+                  ><input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cod"
+                    checked
+                  />
+                  Thanh toán khi nhận hàng</label
+                >
+                <label
+                  ><input type="radio" name="paymentMethod" value="card" />
+                  Thanh toán bằng thẻ
+                </label>
+              </div>
+
+              <div id="cardPaymentFields" class="card-payment-fields hidden">
+                <div class="field-group">
+                  <label for="cardName">Tên chủ thẻ</label>
+                  <input
+                    id="cardName"
+                    type="text"
+                    placeholder="Nhập tên in trên thẻ"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="cardNumber">Số thẻ</label>
+                  <input
+                    id="cardNumber"
+                    type="text"
+                    placeholder="1234 5678 9012 3456"
+                    maxlength="19"
+                  />
+                </div>
+                <div class="field-row">
+                  <div class="field-group field-half">
+                    <label for="cardExpiry">Hạn dùng</label>
+                    <input
+                      id="cardExpiry"
+                      type="text"
+                      placeholder="MM/YY"
+                      maxlength="5"
+                    />
+                  </div>
+                  <div class="field-group field-half">
+                    <label for="cardCvv">CVV</label>
+                    <input
+                      id="cardCvv"
+                      type="text"
+                      placeholder="123"
+                      maxlength="4"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card checkout-actions">
+              <button id="placeOrderBtn" class="btn btn-primary">
+                Đặt hàng
+              </button>
+              <button id="backToCartBtn" class="btn btn-secondary">
+                Quay lại giỏ hàng
+              </button>
+            </div>
+          </section>
+
+          <aside class="order-summary">
+            <div class="card">
+              <h2>Đơn hàng của bạn</h2>
+              <div id="summaryList" class="summary-list"></div>
+              <div class="summary-total">
+                <span>Tổng tiền</span>
+                <strong id="summaryTotal">0₫</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/checkout.js"></script>
+  </body>
+</html>

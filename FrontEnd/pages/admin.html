@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin - CRUD</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/admin.css" />
+  </head>
+  <body class="bg-light">
+    <div class="container mt-5">
+      <!-- Admin Header -->
+      <div
+        class="admin-header bg-white p-3 rounded shadow-sm mb-4 d-flex justify-content-between align-items-center"
+      >
+        <div class="admin-info">
+          <h4 class="mb-1">🎛️ Trang Admin - CRUD</h4>
+          <div class="user-info">
+            <span class="text-muted">Đang đăng nhập: </span>
+            <span id="currentUserName" class="fw-bold text-primary"></span>
+            <span id="currentUserEmail" class="text-muted ms-2"></span>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline-danger">
+          <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs" id="adminTab" role="tablist">
+        <li class="nav-item">
+          <button
+            class="nav-link active"
+            data-bs-toggle="tab"
+            data-bs-target="#product"
+          >
+            CRUD sản phẩm
+          </button>
+        </li>
+
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#category"
+          >
+            CRUD danh mục
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#account"
+          >
+            CRUD tài khoản
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#orders"
+          >
+            Quản lý đơn hàng
+          </button>
+        </li>
+      </ul>
+      <div class="tab-content border p-4 bg-white">
+        <!-- ================= sản phẩm ================= -->
+        <div class="tab-pane fade show active" id="product">
+          <form method="post" enctype="multipart/form-data">
+            <div class="row">
+              <div class="container row mt-4">
+                <div class="col-6">
+                  <h4>Thông tin cơ bản</h4>
+
+                  <!-- ẢNH -->
+                  <div class="mb-3">
+                    <label>Ảnh chính</label>
+                    <input
+                      type="file"
+                      id="mainImage"
+                      class="form-control mb-2"
+                    />
+
+                    <label>Ảnh mô tả (tối đa 4)</label>
+                    <input
+                      type="file"
+                      id="subImages"
+                      multiple
+                      class="form-control"
+                    />
+                  </div>
+
+                  <!-- TÊN -->
+                  <div class="mb-3">
+                    <label>Tên sản phẩm</label>
+                    <input type="text" id="name" class="form-control" />
+                  </div>
+
+                  <!-- DANH MỤC -->
+                  <div class="mb-3">
+                    <label>Danh mục</label>
+                    <select class="form-control" name="categoryId" required>
+                      <!-- Danh sách danh mục sẽ hiển thị ở đây -->
+                    </select>
+                  </div>
+
+                  <!-- SIZE -->
+                  <h5>Size & Giá</h5>
+                  <table class="table">
+                    <tbody id="sizeList"></tbody>
+                  </table>
+
+                  <button
+                    type="button"
+                    class="btn btn-success mb-3"
+                    onclick="addSize()"
+                  >
+                    + Thêm size
+                  </button>
+
+                  <!-- MÔ TẢ -->
+                  <div class="mb-3">
+                    <label>Mô tả</label>
+                    <textarea
+                      id="description"
+                      class="form-control"
+                      rows="5"
+                    ></textarea>
+                  </div>
+
+                  <!-- BUTTON -->
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="addProduct()"
+                  >
+                    ➕ Thêm
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-warning"
+                    onclick="editProduct()"
+                  >
+                    ✏️ Sửa
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-danger"
+                    onclick="deleteProduct()"
+                  >
+                    ❌ Xóa
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    onclick="clearForm()"
+                  >
+                    🔄 Làm mới
+                  </button>
+                </div>
+                <div class="col-6">
+                  <h4>Ảnh sản phẩm</h4>
+                  <div id="productImages" class="d-flex flex-wrap gap-2">
+                    <!-- Ảnh sẽ hiển thị ở đây -->
+                    <!-- ẢNH CHÍNH -->
+                    <div style="flex: 1">
+                      <img id="mainPreview" src="" />
+                    </div>
+
+                    <!-- ẢNH PHỤ -->
+                    <div id="subPreview"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="container mt-4">
+                <div class="table mt-5">
+                  <div class="row" id="productList"></div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- ================= danh mục ================= -->
+        <div class="tab-pane fade" id="category">
+          <h3>Quản lý danh mục</h3>
+          <!-- Form thêm/sửa danh mục -->
+          <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label>Tên danh mục</label>
+              <input class="form-control" name="categoryName" required />
+              <label>Mô tả</label>
+              <textarea
+                class="form-control"
+                name="categoryDescription"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="addCategory()"
+            >
+              ➕ Thêm danh mục
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="deleteCategory()"
+            >
+              ❌ Xóa danh mục
+            </button>
+            <button
+              type="button"
+              class="btn btn-warning"
+              onclick="editCategory()"
+            >
+              ✏️ Sửa danh mục
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="clearCategoryForm()"
+            >
+              🔄 Làm mới
+            </button>
+          </form>
+          <!-- Danh sách danh mục sẽ hiển thị ở đây -->
+          <table class="table table-bordered mt-3">
+            <thead>
+              <tr>
+                <th class="col-md-3">Tên danh mục</th>
+                <th class="col-md-7">Mô tả</th>
+              </tr>
+            </thead>
+            <tbody id="categoryList">
+              <!-- Danh sách danh mục sẽ hiển thị ở đây -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ================= tài khoản ================= -->
+        <div class="tab-pane fade" id="account">
+          <h3>Quản lý tài khoản</h3>
+          <!-- Form thêm/sửa tài khoản -->
+          <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label>Tên tài khoản</label>
+              <input class="form-control" name="accountName" required />
+              <label>Email</label>
+              <input
+                class="form-control"
+                name="accountEmail"
+                type="email"
+                required
+              />
+              <label>Mật khẩu</label>
+              <input
+                class="form-control"
+                name="accountPassword"
+                type="password"
+                required
+              />
+              <label>Role</label>
+              <select class="form-control" name="accountRole">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="addAccount()"
+            >
+              ➕ Thêm tài khoản
+            </button>
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="deleteAccount()"
+            >
+              ❌ Xóa tài khoản
+            </button>
+            <button
+              type="button"
+              class="btn btn-warning"
+              onclick="editAccount()"
+            >
+              ✏️ Sửa tài khoản
+            </button>
+          </form>
+          <!-- Danh sách tài khoản sẽ hiển thị ở đây -->
+          <table class="table table-bordered mt-3">
+            <thead>
+              <tr>
+                <th class="col-md-4">Tên tài khoản</th>
+                <th class="col-md-4">Email</th>
+                <th class="col-md-4">Role</th>
+              </tr>
+            </thead>
+            <tbody id="accountList">
+              <!-- Danh sách tài khoản sẽ hiển thị ở đây -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ================= đơn hàng ================= -->
+        <div class="tab-pane fade" id="orders">
+          <h3>Quản lý đơn hàng</h3>
+          <div class="mb-4">
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Người đặt</th>
+                  <th>Email</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Ngày đặt</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="orderList"></tbody>
+            </table>
+          </div>
+
+          <div id="orderDetailCard" class="card d-none">
+            <div class="card-body">
+              <h5 class="card-title">Chi tiết đơn hàng</h5>
+              <div class="row mb-3">
+                <div class="col-md-4">
+                  <strong>Mã đơn:</strong> <span id="detailOrderId"></span>
+                </div>
+                <div class="col-md-4">
+                  <strong>Người đặt:</strong> <span id="detailUserName"></span>
+                </div>
+                <div class="col-md-4">
+                  <strong>Email:</strong> <span id="detailUserEmail"></span>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-4">
+                  <strong>Trạng thái:</strong>
+                  <select id="orderStatusSelect" class="form-select w-auto">
+                    <option value="pending">Chưa giải quyết</option>
+                    <option value="confirmed">Xác nhận</option>
+                    <option value="shipping">Vận chuyển</option>
+                    <option value="completed">Hoàn thành</option>
+                    <option value="cancelled">Đã hủy bỏ</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <strong>Tổng tiền:</strong> <span id="detailTotal"></span>
+                </div>
+                <div class="col-md-4">
+                  <strong>Ngày:</strong> <span id="detailCreatedAt"></span>
+                </div>
+              </div>
+              <h6>Danh sách sản phẩm</h6>
+              <div id="orderItemsList"></div>
+              <button id="updateOrderStatusBtn" class="btn btn-primary mt-3">
+                Cập nhật trạng thái
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

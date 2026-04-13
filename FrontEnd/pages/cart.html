@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../assets/css/cart.css" />
+    <title>Cart</title>
+  </head>
+  <body>
+    <script>
+      // Check login before loading cart
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+      }
+    </script>
+    <div id="header"></div>
+
+    <div class="cart-container">
+      <div class="breadcrumbs">Trang chủ / <span>Giỏ hàng</span></div>
+
+      <h1>Giỏ hàng của bạn</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 15%">Hình ảnh</th>
+            <th style="width: 35%">Tên sản phẩm</th>
+            <th style="width: 5%">Size</th>
+            <th style="width: 15%">Đơn giá</th>
+            <th style="width: 15%">Số lượng</th>
+            <th style="width: 15%">Thành tiền</th>
+            <th style="width: 5%">Xóa</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="cart-summary">Tổng tiền thanh toán: <strong>0₫</strong></div>
+
+      <div class="cart-footer">
+        <button class="btn btn-continue">Tiếp tục mua hàng</button>
+        <button class="btn btn-checkout">Thanh toán ngay</button>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="../assets/js/header.js"></script>
+    <script src="../assets/js/cart.js"></script>
+  </body>
+</html>
